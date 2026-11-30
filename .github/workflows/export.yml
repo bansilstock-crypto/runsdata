@@ -1,0 +1,16 @@
+name: Export all runs
+on:
+  workflow_dispatch:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node export.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all_runs
+          path: out/all_runs.csv
