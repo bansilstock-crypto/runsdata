@@ -11,17 +11,26 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm install ws@8
-      - run: node collect.js
-      - name: Save the new runs
+      - name: Collect and save the new runs
         run: |
           git config user.name "run-collector"
           git config user.email "run-collector@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || (git commit -m "runs $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git pull --rebase && git push)
+          for i in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            node collect.js || exit 1
+            git add data
+            if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+            git commit -m "runs $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            echo "Save failed because another run saved first - trying again"
+            sleep 15
+          done
+          exit 1
