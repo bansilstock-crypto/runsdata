@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-12-08T06:59:38.196Z",
+  "lastRun": "2026-12-08T08:28:42.176Z",
   "cellsUpdated": 135,
   "newRunsThisVisit": 13365,
-  "totalRunsStored": 1544015,
+  "totalRunsStored": 1557380,
   "gapsThisVisit": [
     "1HZ100V|0.01",
     "1HZ100V|0.02",
@@ -103,8 +103,8 @@
     "CRASH500|0.02",
     "CRASH500|0.03",
     "CRASH500|0.04",
-    "CRASH600|0.01",
     "CRASH500|0.05",
+    "CRASH600|0.01",
     "CRASH600|0.02",
     "CRASH600|0.03",
     "CRASH600|0.04",
